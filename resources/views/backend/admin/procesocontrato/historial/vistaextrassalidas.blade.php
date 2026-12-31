@@ -12,29 +12,11 @@
 @section('content_top_nav_right')
     <link href="{{ asset('css/toastr.min.css') }}" type="text/css" rel="stylesheet"/>
 
-    <li class="nav-item dropdown">
-        <a href="#" class="nav-link" data-toggle="dropdown">
-            <i class="fas fa-cogs"></i>
-            <span class="d-none d-md-inline">{{ Auth::guard('admin')->user()->nombre }}</span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-right">
-            <a href="{{ route('admin.perfil') }}" class="dropdown-item">
-                <i class="fas fa-user mr-2"></i> Editar Perfil
-            </a>
-        </div>
-    </li>
-    <li class="nav-item">
-        <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="nav-link btn btn-link border-0 bg-transparent">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="d-none d-md-inline">Cerrar Sesión</span>
-            </button>
-        </form>
-    </li>
+    @include('backend.nombreusuario')
 @endsection
 
 @section('content')
+    @include('backend.estilosazul')
     <style>
         table { table-layout: fixed; }
         *:focus { outline: none; }
@@ -45,22 +27,25 @@
         <section class="content">
             <div class="container-fluid">
                 <div class="row">
-                    <div class="col-md-10">
-                        <div class="card card-gray-dark">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    Retiro #{{ $retiro->id }} —
+                    <div class="col-md-12">
+                        <div class="card card-info">
+                            <div class="seccion-header">
+                                <h3>
+                                    <i class="fas fa-info-circle mr-2"></i>Retiro #{{ $retiro->id }} —
                                     {{ $retiro->contrato->nombre_proceso ?? '' }}
                                 </h3>
+                                <a href="{{ route('admin.historial.contratos.index') }}" class="btn btn-outline-light btn-sm">
+                                    <i class="fas fa-arrow-left mr-1"></i> Volver
+                                </a>
                             </div>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <label class="text-muted">Fecha</label>
+                                        <label class="field-label">Fecha</label>
                                         <p><strong>{{ date('d/m/Y', strtotime($retiro->fecha)) }}</strong></p>
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="text-muted">Destino</label>
+                                        <label class="field-label">Destino</label>
                                         <p>
                                             @if($retiro->otra_unidad)
                                                 <span class="badge badge-warning">Otra unidad</span>
@@ -71,7 +56,7 @@
                                         </p>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="text-muted">Descripción</label>
+                                        <label class="field-label">Descripción</label>
                                         <p><strong>{{ $retiro->descripcion ?? '' }}</strong></p>
                                     </div>
                                 </div>
@@ -82,34 +67,22 @@
             </div>
         </section>
 
-        <section class="content-header">
-            <div class="row" style="margin-left: 0">
-                <button type="button" onclick="abrirModal()" class="btn btn-primary btn-sm">
-                    <i class="fas fa-search mr-1"></i> Buscar Ítem del Contrato
-                </button>
-                <a href="{{ route('admin.historial.contratos.index') }}"
-                   class="btn btn-secondary btn-sm ml-2">
-                    <i class="fas fa-arrow-left"></i> Volver
-                </a>
-            </div>
-        </section>
-
         {{-- Modal buscar ítem --}}
         <div class="modal fade" id="modalRepuesto">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
-                    <div class="modal-header" style="background:#2156af">
-                        <h4 class="modal-title" style="color:#fff">
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title">
                             <i class="fas fa-search mr-2"></i>Buscar Ítem del Contrato
                         </h4>
-                        <button type="button" class="close" data-dismiss="modal" style="color:#fff">
+                        <button type="button" class="close" data-dismiss="modal">
                             <span>&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
 
                         <div class="form-group">
-                            <label>Unidad de Origen <span class="text-danger">*</span></label>
+                            <label class="field-label">Unidad de Origen <span class="text-danger">*</span></label>
                             <select class="form-control" id="select-unidad-extra" onchange="cambioUnidad()">
                                 <option value="">Seleccionar Unidad de Origen</option>
                                 @foreach($arrayUnidades as $u)
@@ -124,7 +97,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Ítem — Solo con disponibilidad en la unidad</label>
+                            <label class="field-label">Ítem <small>(solo con disponibilidad en la unidad)</small></label>
                             <input id="inputBuscador" autocomplete="off"
                                    class="form-control" style="width:100%"
                                    onkeyup="buscarMaterial(this)"
@@ -138,15 +111,15 @@
                             <input type="hidden" id="id-item-seleccionado">
                             <div class="form-row">
                                 <div class="col-md-6">
-                                    <label>Ítem</label>
+                                    <label class="field-label">Ítem</label>
                                     <input type="text" disabled class="form-control" id="info-item">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>Disponible en la unidad</label>
+                                    <label class="field-label">Disponible en la unidad</label>
                                     <input type="text" disabled class="form-control" id="info-disponible">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>Cantidad a retirar</label>
+                                    <label class="field-label">Cantidad a retirar</label>
                                     <input type="number" min="1" class="form-control" id="input-cantidad"
                                            onkeydown="return validateInput(event);"
                                            oninput="validateCantidadSalida(this)">
@@ -155,7 +128,7 @@
                         </div>
                     </div>
                     <div class="modal-footer justify-content-between">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                         <button type="button" class="btn btn-success" id="btnAgregar" style="display:none" onclick="agregarAlDetalle()">
                             <i class="fas fa-plus mr-1"></i> Agregar al Detalle
                         </button>
@@ -164,23 +137,18 @@
             </div>
         </div>
 
-        <section class="content-header">
-            <div class="row mb-2">
-                <div class="col-sm-6" style="margin-left: 15px">
-                    <h2>Ítems a Retirar</h2>
-                </div>
-            </div>
-        </section>
-
         <section class="content">
             <div class="container-fluid">
-                <div class="card card-gray-dark">
-                    <div class="card-header">
-                        <h3 class="card-title">Detalle</h3>
+                <div class="card card-info">
+                    <div class="seccion-header">
+                        <h3><i class="fas fa-list mr-2"></i>Ítems a Retirar</h3>
+                        <button type="button" onclick="abrirModal()" class="btn btn-light btn-sm">
+                            <i class="fas fa-search mr-1"></i> Buscar Ítem del Contrato
+                        </button>
                     </div>
                     <div class="card-body p-0">
                         <div class="table-responsive">
-                            <table class="table mb-0" id="matriz">
+                            <table class="table table-bordered tabla-azul mb-0" id="matriz" style="min-width: 800px">
                                 <thead>
                                 <tr>
                                     <th style="width:5%">#</th>
@@ -199,7 +167,7 @@
             </div>
         </section>
 
-        <div class="modal-footer justify-content-between" style="margin-top: 25px;">
+        <div class="text-right pb-4 px-2">
             <button type="button" class="btn btn-success" onclick="preguntaGuardar()">
                 <i class="fas fa-save mr-1"></i> Guardar Extras
             </button>

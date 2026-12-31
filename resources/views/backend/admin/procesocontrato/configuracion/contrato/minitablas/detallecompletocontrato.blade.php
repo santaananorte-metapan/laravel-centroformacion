@@ -6,39 +6,39 @@
 
 <div class="row">
     <div class="col-md-4">
-        <p class="mb-1 text-muted">Unidad de Medida</p>
+        <p class="field-label">Unidad de Medida</p>
         <p><b>{{ $detalle->unidadMedida->nombre ?? '-' }}</b></p>
     </div>
     <div class="col-md-4">
-        <p class="mb-1 text-muted">Precio</p>
+        <p class="field-label">Precio</p>
         <p><b>{{ $precioFormat }}</b></p>
     </div>
     <div class="col-md-4">
-        <p class="mb-1 text-muted">Subtotal</p>
+        <p class="field-label">Subtotal</p>
         <p><b>{{ $subtotalFormat }}</b></p>
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-4">
-        <p class="mb-1 text-muted">Cantidad total</p>
+        <p class="field-label">Cantidad total</p>
         <p><b>{{ number_format($detalle->cantidad) }}</b></p>
     </div>
     <div class="col-md-4">
-        <p class="mb-1 text-muted">Retirado</p>
-        <p><b style="color: #dc3545">{{ number_format($retirado) }}</b></p>
+        <p class="field-label">Retirado</p>
+        <p><b class="text-danger">{{ number_format($retirado) }}</b></p>
     </div>
     <div class="col-md-4">
-        <p class="mb-1 text-muted">Disponible</p>
-        <p><b style="color: #28a745">{{ number_format($disponible) }}</b></p>
+        <p class="field-label">Disponible</p>
+        <p><b class="text-success">{{ number_format($disponible) }}</b></p>
     </div>
 </div>
 
 <hr>
 
-<p class="mb-2 text-muted">Unidades asignadas</p>
+<p class="field-label">Unidades asignadas</p>
 
-<table class="table table-bordered table-sm">
+<table class="table table-bordered table-sm tabla-azul">
     <thead>
     <tr>
         <th>Unidad</th>

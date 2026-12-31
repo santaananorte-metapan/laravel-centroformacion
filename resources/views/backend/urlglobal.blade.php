@@ -4,4 +4,4 @@
 </script>
 
 <!-- ICONO GLOBAL DE LAS PESTAÑAS -->
-<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logosistema.png') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/escudo-blanco.png') }}">

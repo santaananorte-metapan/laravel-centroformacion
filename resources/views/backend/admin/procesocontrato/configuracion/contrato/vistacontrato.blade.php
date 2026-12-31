@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Contrato')
+@section('title', 'Contratos')
 
 @section('content_header')
-    <h1>Contrato</h1>
+    <h1>Contratos</h1>
 @stop
 
 @section('plugins.Datatables', true)
@@ -17,61 +17,27 @@
     <link href="{{ asset('css/select2.min.css') }}" type="text/css" rel="stylesheet">
     <link href="{{ asset('css/select2-bootstrap-5-theme.min.css') }}" type="text/css" rel="stylesheet">
 
-    <li class="nav-item dropdown">
-        <a href="#" class="nav-link" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-cogs"></i>
-            <span class="d-none d-md-inline">
-            {{ Auth::guard('admin')->user()->nombre }}
-        </span>
-        </a>
-
-        <div class="dropdown-menu dropdown-menu-right">
-            <a href="{{ route('admin.perfil') }}" class="dropdown-item">
-                <i class="fas fa-user mr-2"></i>
-                Editar Perfil
-            </a>
-        </div>
-    </li>
-
-    <li class="nav-item">
-        <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="nav-link btn btn-link border-0 bg-transparent">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="d-none d-md-inline">Cerrar Sesión</span>
-            </button>
-        </form>
-    </li>
+    @include('backend.nombreusuario')
 @endsection
 
 @section('content')
+    @include('backend.estilosazul')
     <div id="divcontenedor">
-
-        <section class="content-header">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <button type="button" onclick="modalAgregar()" class="btn btn-dark btn-sm">
-                        <i class="fas fa-plus-square"></i>
-                        Nuevo Registro
-                    </button>
-                </div>
-            </div>
-        </section>
 
         <section class="content">
             <div class="container-fluid">
 
                 <!-- FILTROS -->
-                <div class="card card-outline card-secondary">
-                    <div class="card-header">
-                        <h3 class="card-title">Filtros</h3>
+                <div class="card card-info">
+                    <div class="seccion-header">
+                        <h3><i class="fas fa-filter mr-2"></i>Filtros</h3>
                     </div>
                     <div class="card-body">
                         <div class="row">
 
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label>Proveedor</label>
+                                    <label class="field-label">Proveedor</label>
                                     <select class="form-control" id="filtro-proveedor" style="width: 100%">
                                         <option value="">Todos los proveedores</option>
                                         @foreach($arrayProveedor as $proveedor)
@@ -83,7 +49,7 @@
 
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label class="field-label">Estado</label>
                                     <select class="form-control" id="filtro-estado">
                                         <option value="">Todos</option>
                                         <option value="vigente">Vigente</option>
@@ -94,14 +60,14 @@
 
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Fecha Inicio (desde)</label>
+                                    <label class="field-label">Inicio desde</label>
                                     <input type="date" class="form-control" id="filtro-fecha-desde">
                                 </div>
                             </div>
 
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label>Fecha Inicio (hasta)</label>
+                                    <label class="field-label">Inicio hasta</label>
                                     <input type="date" class="form-control" id="filtro-fecha-hasta">
                                 </div>
                             </div>
@@ -111,7 +77,7 @@
                                     <button type="button" class="btn btn-primary btn-block mb-1" onclick="filtrar()">
                                         <i class="fas fa-search"></i> Filtrar
                                     </button>
-                                    <button type="button" class="btn btn-default btn-block" onclick="limpiarFiltros()">
+                                    <button type="button" class="btn btn-outline-secondary btn-block" onclick="limpiarFiltros()">
                                         <i class="fas fa-eraser"></i> Limpiar
                                     </button>
                                 </div>
@@ -122,9 +88,12 @@
                 </div>
 
                 <!-- LISTADO -->
-                <div class="card card-blue">
-                    <div class="card-header">
-                        <h3 class="card-title">Listado</h3>
+                <div class="card card-info">
+                    <div class="seccion-header">
+                        <h3><i class="fas fa-list mr-2"></i>Listado de Contratos</h3>
+                        <button type="button" onclick="modalAgregar()" class="btn btn-light btn-sm">
+                            <i class="fas fa-plus mr-1"></i> Nuevo Contrato
+                        </button>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -147,7 +116,7 @@
         <div class="modal fade" id="modalAgregar">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header">
+                    <div class="modal-header modal-azul">
                         <h4 class="modal-title">Nuevo Contrato</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
@@ -160,7 +129,7 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Proveedor <span style="color: red">*</span></label>
+                                            <label class="field-label">Proveedor <span class="text-danger">*</span></label>
                                             <select class="form-control select2-proveedor" id="proveedor-nuevo" style="width: 100%">
                                                 <option value="">Seleccione un proveedor...</option>
                                                 @foreach($arrayProveedor as $proveedor)
@@ -172,35 +141,35 @@
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Código</label>
+                                            <label class="field-label">Código</label>
                                             <input type="text" maxlength="300" class="form-control" id="codigo-nuevo" placeholder="CPB-" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-8">
                                         <div class="form-group">
-                                            <label>Nombre de Proceso <span style="color: red">*</span></label>
+                                            <label class="field-label">Nombre de Proceso <span class="text-danger">*</span></label>
                                             <input type="text" maxlength="300" class="form-control" id="nombre_proceso-nuevo" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Fecha Inicio <span style="color: red">*</span></label>
+                                            <label class="field-label">Fecha Inicio <span class="text-danger">*</span></label>
                                             <input type="date" class="form-control" id="fecha_inicio-nuevo">
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Fecha Fin <span style="color: red">*</span></label>
+                                            <label class="field-label">Fecha Fin <span class="text-danger">*</span></label>
                                             <input type="date" class="form-control" id="fecha_fin-nuevo">
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Estado <span style="color: red">*</span></label>
+                                            <label class="field-label">Estado <span class="text-danger">*</span></label>
                                             <select class="form-control" id="estado-nuevo">
                                                 <option value="vigente">Vigente</option>
                                                 <option value="finalizado">Finalizado</option>
@@ -210,7 +179,7 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Descripción</label>
+                                            <label class="field-label">Descripción</label>
                                             <textarea class="form-control" id="descripcion-nuevo" rows="3"></textarea>
                                         </div>
                                     </div>
@@ -221,7 +190,7 @@
                     </div>
                     <div class="modal-footer justify-content-between">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary" onclick="nuevo()">Guardar</button>
+                        <button type="button" class="btn btn-success" onclick="nuevo()">Guardar</button>
                     </div>
                 </div>
             </div>
@@ -231,7 +200,7 @@
         <div class="modal fade" id="modalEditar">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header">
+                    <div class="modal-header modal-azul">
                         <h4 class="modal-title">Editar Contrato</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
@@ -249,7 +218,7 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Proveedor <span style="color: red">*</span></label>
+                                            <label class="field-label">Proveedor <span class="text-danger">*</span></label>
                                             <select class="form-control select2-proveedor-editar" id="proveedor-editar" style="width: 100%">
                                                 <option value="">Seleccione un proveedor...</option>
                                                 @foreach($arrayProveedor as $proveedor)
@@ -261,35 +230,35 @@
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Código</label>
+                                            <label class="field-label">Código</label>
                                             <input type="text" maxlength="300" class="form-control" id="codigo-editar" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-8">
                                         <div class="form-group">
-                                            <label>Nombre de Proceso <span style="color: red">*</span></label>
+                                            <label class="field-label">Nombre de Proceso <span class="text-danger">*</span></label>
                                             <input type="text" maxlength="300" class="form-control" id="nombre_proceso-editar" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Fecha Inicio <span style="color: red">*</span></label>
+                                            <label class="field-label">Fecha Inicio <span class="text-danger">*</span></label>
                                             <input type="date" class="form-control" id="fecha_inicio-editar">
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Fecha Fin <span style="color: red">*</span></label>
+                                            <label class="field-label">Fecha Fin <span class="text-danger">*</span></label>
                                             <input type="date" class="form-control" id="fecha_fin-editar">
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label>Estado <span style="color: red">*</span></label>
+                                            <label class="field-label">Estado <span class="text-danger">*</span></label>
                                             <select class="form-control" id="estado-editar">
                                                 <option value="vigente">Vigente</option>
                                                 <option value="finalizado">Finalizado</option>
@@ -299,7 +268,7 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Descripción</label>
+                                            <label class="field-label">Descripción</label>
                                             <textarea class="form-control" id="descripcion-editar" rows="3"></textarea>
                                         </div>
                                     </div>
@@ -310,7 +279,7 @@
                     </div>
                     <div class="modal-footer justify-content-between">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary" onclick="editar()">Guardar</button>
+                        <button type="button" class="btn btn-success" onclick="editar()">Guardar</button>
                     </div>
                 </div>
             </div>

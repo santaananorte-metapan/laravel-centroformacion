@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Proveedor')
+@section('title', 'Proveedores')
 
 @section('content_header')
-    <h1>Proveedor</h1>
+    <h1>Proveedores</h1>
 @stop
 
 
@@ -17,55 +17,21 @@
 @section('content_top_nav_right')
     <link href="{{ asset('css/toastr.min.css') }}" type="text/css" rel="stylesheet" />
 
-
-    <li class="nav-item dropdown">
-        <a href="#" class="nav-link" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-cogs"></i>
-            <span class="d-none d-md-inline">
-            {{ Auth::guard('admin')->user()->nombre }}
-        </span>
-        </a>
-
-        <div class="dropdown-menu dropdown-menu-right">
-            <a href="{{ route('admin.perfil') }}" class="dropdown-item">
-                <i class="fas fa-user mr-2"></i>
-                Editar Perfil
-            </a>
-        </div>
-    </li>
-
-    <li class="nav-item">
-        <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
-            @csrf
-
-            <button type="submit" class="nav-link btn btn-link border-0 bg-transparent">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="d-none d-md-inline">Cerrar Sesión</span>
-            </button>
-        </form>
-    </li>
+    @include('backend.nombreusuario')
 @endsection
 
 @section('content')
+    @include('backend.estilosazul')
 <div id="divcontenedor">
-
-    <section class="content-header">
-        <div class="row mb-2">
-            <div class="col-sm-6">
-                <button type="button" onclick="modalAgregar()" class="btn btn-dark btn-sm">
-                    <i class="fas fa-plus-square"></i>
-                    Nuevo Registro
-                </button>
-            </div>
-
-        </div>
-    </section>
 
     <section class="content">
         <div class="container-fluid">
-            <div class="card card-blue">
-                <div class="card-header">
-                    <h3 class="card-title">Listado</h3>
+            <div class="card card-info">
+                <div class="seccion-header">
+                    <h3><i class="fas fa-list mr-2"></i>Listado de Proveedores</h3>
+                    <button type="button" onclick="modalAgregar()" class="btn btn-light btn-sm">
+                        <i class="fas fa-plus mr-1"></i> Nuevo Proveedor
+                    </button>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -82,8 +48,8 @@
     <div class="modal fade" id="modalAgregar">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Nuevo</h4>
+                <div class="modal-header modal-azul">
+                    <h4 class="modal-title">Nuevo Proveedor</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -95,12 +61,12 @@
                                 <div class="col-md-12">
 
                                     <div class="form-group">
-                                        <label>Nombre <span style="color: red">*</span> </label>
+                                        <label class="field-label">Nombre <span class="text-danger">*</span> </label>
                                         <input type="text" maxlength="200" class="form-control" id="nombre-nuevo" autocomplete="off">
                                     </div>
 
                                     <div class="form-group">
-                                        <label>Teléfono (Opcional) </label>
+                                        <label class="field-label">Teléfono <small>(Opcional)</small> </label>
                                         <input type="text" maxlength="20" class="form-control" id="telefono-nuevo" autocomplete="off">
                                     </div>
 
@@ -111,7 +77,7 @@
                 </div>
                 <div class="modal-footer justify-content-between">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button type="submit" class="btn btn-primary" onclick="nuevo()">Guardar</button>
+                    <button type="submit" class="btn btn-success" onclick="nuevo()">Guardar</button>
                 </div>
             </div>
         </div>
@@ -121,8 +87,8 @@
     <div class="modal fade" id="modalEditar">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Editar</h4>
+                <div class="modal-header modal-azul">
+                    <h4 class="modal-title">Editar Proveedor</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -139,12 +105,12 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>Nombre <span style="color: red">*</span></label>
+                                        <label class="field-label">Nombre <span class="text-danger">*</span></label>
                                         <input type="text" maxlength="200" class="form-control" id="nombre-editar" autocomplete="off">
                                     </div>
 
                                     <div class="form-group">
-                                        <label>Teléfono (Opcional) </label>
+                                        <label class="field-label">Teléfono <small>(Opcional)</small> </label>
                                         <input type="text" maxlength="20" class="form-control" id="telefono-editar" autocomplete="off">
                                     </div>
 
@@ -156,7 +122,7 @@
                 </div>
                 <div class="modal-footer justify-content-between">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                    <button type="submit" class="btn btn-primary" onclick="editar()">Guardar</button>
+                    <button type="submit" class="btn btn-success" onclick="editar()">Guardar</button>
                 </div>
             </div>
         </div>

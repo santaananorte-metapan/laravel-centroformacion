@@ -8,35 +8,21 @@
     <link href="{{ asset('css/toastr.min.css') }}" type="text/css" rel="stylesheet" />
     <link href="{{ asset('css/select2.min.css') }}" type="text/css" rel="stylesheet">
     <link href="{{ asset('css/select2-bootstrap-5-theme.min.css') }}" type="text/css" rel="stylesheet">
-    <li class="nav-item dropdown">
-        <a href="#" class="nav-link" data-toggle="dropdown">
-            <i class="fas fa-cogs"></i>
-            <span class="d-none d-md-inline">{{ Auth::guard('admin')->user()->nombre }}</span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-right">
-            <a href="{{ route('admin.perfil') }}" class="dropdown-item">
-                <i class="fas fa-user mr-2"></i>Editar Perfil
-            </a>
-        </div>
-    </li>
-    <li class="nav-item">
-        <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="nav-link btn btn-link border-0 bg-transparent">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="d-none d-md-inline">Cerrar Sesión</span>
-            </button>
-        </form>
-    </li>
+
+    @include('backend.nombreusuario')
 @endsection
+
+@section('content_header')
+    <h1>Reportes de Contratos</h1>
+@stop
 
 @section('content')
     <style>
         *:focus { outline: none; }
         .reporte-card {
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 18px rgba(0,0,0,.10);
+            border-radius: 10px;
+            box-shadow: 0 2px 18px rgba(33,86,175,.13);
             margin-bottom: 24px;
             overflow: hidden;
         }
@@ -45,7 +31,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: linear-gradient(135deg, #0b2e5c, #1f6ea6);
+            background: linear-gradient(135deg, #1a3a6b 0%, #2156af 100%);
         }
         .reporte-header i { font-size: 22px; color: #fff; }
         .reporte-header h5 {
@@ -63,8 +49,8 @@
             padding: 8px 20px; border-radius: 8px; font-weight: 600;
             font-size: 13px; border: none; cursor: pointer;
             transition: all .2s; margin-top: 14px;
-            background: linear-gradient(135deg, #0b2e5c, #1f6ea6);
-            color: #fff; box-shadow: 0 4px 14px rgba(31,110,166,.35);
+            background: linear-gradient(135deg, #1a3a6b 0%, #2156af 100%);
+            color: #fff; box-shadow: 0 4px 14px rgba(33,86,175,.3);
         }
         .btn-pdf:hover { transform: translateY(-1px); filter: brightness(1.08); color: #fff; }
         .divider { border: none; border-top: 2px dashed #e8eef8; margin: 10px 0 20px 0; }
@@ -78,11 +64,11 @@
             transition: all .15s; user-select: none;
         }
         .tipo-tab i { display: block; font-size: 18px; margin-bottom: 4px; }
-        .tipo-tab.active { border-color: #1f6ea6; background: #e6f0f9; color: #0b4c85; }
+        .tipo-tab.active { border-color: #2156af; background: #eaf0fb; color: #1a3a6b; }
         .modo-hint {
             margin-top: 8px; font-size: 11px; font-weight: 600;
             padding: 6px 10px; border-radius: 6px; display: block;
-            background: #e6f0f9; color: #0b4c85;
+            background: #eaf0fb; color: #1a3a6b;
         }
         .campo-condicional { display: none; }
         .campo-condicional.mostrar { display: block; }
@@ -104,11 +90,11 @@
         <section class="content">
             <div class="container-fluid">
                 <div class="row justify-content-center">
-                    <div class="col-md-10">
+                    <div class="col-md-12">
                         <div class="reporte-card">
                             <div class="reporte-header">
                                 <i class="fas fa-file-contract"></i>
-                                <h5>Reportes de Contratos</h5>
+                                <h5>Generar reporte</h5>
                             </div>
                             <div class="reporte-body">
 

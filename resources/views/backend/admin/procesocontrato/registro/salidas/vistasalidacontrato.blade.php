@@ -17,29 +17,7 @@
     <link href="{{ asset('css/select2.min.css') }}" type="text/css" rel="stylesheet">
     <link href="{{ asset('css/select2-bootstrap-5-theme.min.css') }}" type="text/css" rel="stylesheet">
 
-    <li class="nav-item dropdown">
-        <a href="#" class="nav-link" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-cogs"></i>
-            <span class="d-none d-md-inline">
-                {{ Auth::guard('admin')->user()->nombre }}
-            </span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-right">
-            <a href="{{ route('admin.perfil') }}" class="dropdown-item">
-                <i class="fas fa-user mr-2"></i>Editar Perfil
-            </a>
-        </div>
-    </li>
-
-    <li class="nav-item">
-        <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="nav-link btn btn-link border-0 bg-transparent">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="d-none d-md-inline">Cerrar Sesión</span>
-            </button>
-        </form>
-    </li>
+    @include('backend.nombreusuario')
 @endsection
 
 @section('content')
@@ -94,7 +72,7 @@
         }
 
         #matriz thead tr th {
-            background: #2156af;
+            background: #2f6bc9;
             color: #fff;
             font-size: 11px;
             font-weight: 700;
@@ -144,6 +122,8 @@
         .droplista .list-group { max-height: 260px; overflow-y: auto; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
         .droplista .list-group-item small { color: #6b7a99; }
     </style>
+
+    @include('backend.estilosazul')
 
     <div id="divcontenedor" style="display: none">
 
@@ -325,9 +305,9 @@
         <div class="modal fade" id="modalRepuesto">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header" style="background:#2156af">
-                        <h4 class="modal-title" style="color:#fff"><i class="fas fa-search mr-2"></i>Buscar Material</h4>
-                        <button type="button" class="close" data-dismiss="modal" style="color:#fff">
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title"><i class="fas fa-search mr-2"></i>Buscar Material</h4>
+                        <button type="button" class="close" data-dismiss="modal">
                             <span>&times;</span>
                         </button>
                     </div>
@@ -366,7 +346,7 @@
                         </form>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                     </div>
                 </div>
             </div>
@@ -376,9 +356,9 @@
         <div class="modal fade" id="modalCantidad">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
-                    <div class="modal-header" style="background:#1a3a6b">
-                        <h4 class="modal-title" style="color:#fff"><i class="fas fa-boxes mr-2"></i>Retiro de Material</h4>
-                        <button type="button" class="close" data-dismiss="modal" style="color:#fff">
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title"><i class="fas fa-boxes mr-2"></i>Retiro de Material</h4>
+                        <button type="button" class="close" data-dismiss="modal">
                             <span>&times;</span>
                         </button>
                     </div>
@@ -417,7 +397,7 @@
                                         <hr class="divider-azul">
 
                                         <div class="table-responsive">
-                                            <table class="table table-bordered table-sm" id="matrizM">
+                                            <table class="table table-bordered table-sm tabla-azul" id="matrizM">
                                                 <thead>
                                                 <tr>
                                                     <th class="text-center">Asignado a la unidad</th>
@@ -436,7 +416,7 @@
                         </form>
                     </div>
                     <div class="modal-footer justify-content-between">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                         <button type="button"
                                 class="btn btn-success"
                                 style="font-weight:400; border-radius:6px"
@@ -452,9 +432,9 @@
         <div class="modal fade" id="modalInfoContrato">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header" style="background:#1a3a6b">
-                        <h4 class="modal-title" style="color:#fff"><i class="fas fa-file-contract mr-2"></i>Información del Contrato</h4>
-                        <button type="button" class="close" data-dismiss="modal" style="color:#fff">
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title"><i class="fas fa-file-contract mr-2"></i>Información del Contrato</h4>
+                        <button type="button" class="close" data-dismiss="modal">
                             <span>&times;</span>
                         </button>
                     </div>
@@ -524,7 +504,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                     </div>
                 </div>
             </div>

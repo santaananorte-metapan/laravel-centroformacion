@@ -17,43 +17,25 @@
     <link href="{{ asset('css/select2.min.css') }}" type="text/css" rel="stylesheet">
     <link href="{{ asset('css/select2-bootstrap-5-theme.min.css') }}" type="text/css" rel="stylesheet">
 
-    <li class="nav-item dropdown">
-        <a href="#" class="nav-link" data-toggle="dropdown">
-            <i class="fas fa-cogs"></i>
-            <span class="d-none d-md-inline">{{ Auth::guard('admin')->user()->nombre }}</span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-right">
-            <a href="{{ route('admin.perfil') }}" class="dropdown-item">
-                <i class="fas fa-user mr-2"></i> Editar Perfil
-            </a>
-        </div>
-    </li>
-    <li class="nav-item">
-        <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="nav-link btn btn-link border-0 bg-transparent">
-                <i class="fas fa-sign-out-alt"></i>
-                <span class="d-none d-md-inline">Cerrar Sesión</span>
-            </button>
-        </form>
-    </li>
+    @include('backend.nombreusuario')
 @endsection
 
 @section('content')
+    @include('backend.estilosazul')
     <div id="divcontenedor">
 
         {{-- ══ FILTROS ══ --}}
         <section class="content" style="margin-bottom:0">
             <div class="container-fluid">
-                <div class="card card-blue">
-                    <div class="card-header">
-                        <h3 class="card-title"><i class="fas fa-filter mr-1"></i> Filtros</h3>
+                <div class="card card-info">
+                    <div class="seccion-header">
+                        <h3><i class="fas fa-filter mr-2"></i>Filtros</h3>
                     </div>
                     <div class="card-body">
 
                         <div class="row align-items-end">
                             <div class="col-md-4">
-                                <label class="font-weight-bold">Contrato</label>
+                                <label class="field-label">Contrato</label>
                                 <select class="form-control" id="filtro-contrato">
                                     <option value="">— Todos —</option>
                                     @foreach($arrayContratos as $c)
@@ -65,11 +47,11 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="font-weight-bold">Fecha Registro Desde</label>
+                                <label class="field-label">Fecha Registro Desde</label>
                                 <input type="date" class="form-control" id="filtro-fecha-desde">
                             </div>
                             <div class="col-md-3">
-                                <label class="font-weight-bold">Fecha Registro Hasta</label>
+                                <label class="field-label">Fecha Registro Hasta</label>
                                 <input type="date" class="form-control" id="filtro-fecha-hasta">
                             </div>
                             <div class="col-md-2 d-flex align-items-end">
@@ -77,7 +59,7 @@
                                     <button class="btn btn-primary btn-block mb-1" onclick="buscarConFiltros()">
                                         <i class="fas fa-search mr-1"></i> Filtrar
                                     </button>
-                                    <button class="btn btn-secondary btn-block" onclick="limpiarFiltros()">
+                                    <button class="btn btn-outline-secondary btn-block" onclick="limpiarFiltros()">
                                         <i class="fas fa-times mr-1"></i> Limpiar
                                     </button>
                                 </div>
@@ -86,8 +68,8 @@
 
                         <div class="row align-items-end mt-3">
                             <div class="col-md-5">
-                                <label class="font-weight-bold">
-                                    <i class="fas fa-box mr-1 text-muted"></i> Buscar por ítem del contrato (nombre)
+                                <label class="field-label">
+                                    <i class="fas fa-box mr-1 text-muted"></i> Ítem del contrato
                                 </label>
                                 <input type="text"
                                        class="form-control"
@@ -95,7 +77,7 @@
                                        placeholder="Ej: cemento, servicio de transporte ...">
                             </div>
                             <div class="col-md-4">
-                                <label class="font-weight-bold">
+                                <label class="field-label">
                                     <i class="fas fa-building mr-1 text-muted"></i> Unidad de Origen
                                 </label>
                                 <select class="form-control" id="filtro-unidad">
@@ -120,14 +102,14 @@
         {{-- ══ TABLA ══ --}}
         <section class="content">
             <div class="container-fluid">
-                <div class="card card-blue">
-                    <div class="card-header">
-                        <h3 class="card-title">Listado de Retiros</h3>
+                <div class="card card-info">
+                    <div class="seccion-header">
+                        <h3><i class="fas fa-list mr-2"></i>Listado de Retiros</h3>
                         <div class="card-tools">
-                            <span class="badge badge-info" id="badge-total" style="display:none"></span>
+                            <span class="badge badge-light" id="badge-total" style="display:none"></span>
                         </div>
                     </div>
-                    <div class="card-body p-0">
+                    <div class="card-body">
                         <div id="div-instruccion" class="text-center text-muted py-5">
                             <i class="fas fa-search fa-3x mb-3 d-block"></i>
                             <p class="mb-0">Utiliza los filtros de arriba y presiona <strong>Filtrar</strong> para ver el historial.</p>
@@ -149,7 +131,7 @@
     <div class="modal fade" id="modalEditar" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-md" role="document">
             <div class="modal-content">
-                <div class="modal-header bg-warning">
+                <div class="modal-header modal-azul">
                     <h5 class="modal-title text-white">
                         <i class="fas fa-edit mr-2"></i>Editar Retiro
                     </h5>
@@ -161,15 +143,15 @@
                     <form id="formulario-editar" onsubmit="return false;">
                         <input type="hidden" id="id-editar">
                         <div class="form-group">
-                            <label>Fecha <span class="text-danger">*</span></label>
+                            <label class="field-label">Fecha <span class="text-danger">*</span></label>
                             <input type="date" id="fecha-editar" class="form-control">
                         </div>
                         <div class="form-group">
-                            <label>No. Factura</label>
+                            <label class="field-label">No. Factura</label>
                             <input type="text" id="no-factura-editar" class="form-control" maxlength="100">
                         </div>
                         <div class="form-group">
-                            <label>Fecha Factura</label>
+                            <label class="field-label">Fecha Factura</label>
                             <input type="date" id="fecha-factura-editar" class="form-control">
                         </div>
 
@@ -182,7 +164,7 @@
                         </div>
 
                         <div class="form-group" id="contenedor-destino-editar" style="display:none">
-                            <label>Unidad Destino <span class="text-danger">*</span></label>
+                            <label class="field-label">Unidad Destino <span class="text-danger">*</span></label>
                             <select id="destino-editar" class="form-control">
                                 <option value="">Seleccionar Unidad Destino</option>
                                 @foreach($arrayDepartamentos as $dep)
@@ -195,7 +177,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>
+                            <label class="field-label">
                                 Descripción
                                 <small id="texto-descripcion-editar" class="text-muted">(Opcional)</small>
                             </label>
@@ -206,8 +188,8 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-warning" onclick="editar()">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="editar()">
                         <i class="fas fa-save mr-1"></i>Guardar cambios
                     </button>
                 </div>
@@ -219,7 +201,7 @@
     <div class="modal fade" id="modalDetalle" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
-                <div class="modal-header bg-info">
+                <div class="modal-header modal-azul">
                     <h5 class="modal-title text-white">
                         <i class="fas fa-list mr-2"></i>
                         Detalle de Retiro —
@@ -244,8 +226,8 @@
                         </div>
 
                         <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-sm">
-                                <thead class="thead-dark">
+                            <table class="table table-bordered table-sm tabla-azul">
+                                <thead>
                                 <tr>
                                     <th style="width:4%">#</th>
                                     <th>Ítem</th>
@@ -274,7 +256,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -284,7 +266,7 @@
     <div class="modal fade" id="modalEditarItem" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-md" role="document">
             <div class="modal-content">
-                <div class="modal-header bg-warning">
+                <div class="modal-header modal-azul">
                     <h5 class="modal-title text-white">
                         <i class="fas fa-edit mr-2"></i>Editar Cantidad
                     </h5>
@@ -299,15 +281,15 @@
                     <p class="mb-3"><b>Unidad de Origen:</b> <span id="item-editar-origen"></span></p>
 
                     <div class="form-group mb-0">
-                        <label>Cantidad</label>
+                        <label class="field-label">Cantidad</label>
                         <input type="number" min="1" class="form-control" id="cantidad-item-editar"
                                onkeydown="return validateInputItem(event);"
                                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-warning" onclick="guardarEdicionItem()">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="guardarEdicionItem()">
                         <i class="fas fa-save mr-1"></i>Guardar
                     </button>
                 </div>
@@ -642,7 +624,7 @@
                             const botones = cerrado
                                 ? '<span class="text-muted small">Contrato finalizado</span>'
                                 : `
-                                    <button type="button" class="btn btn-warning btn-sm" title="Editar"
+                                    <button type="button" class="btn btn-primary btn-sm" title="Editar"
                                             data-id="${Number(fila.id)}"
                                             data-cantidad="${Number(fila.cantidad_salida)}"
                                             data-material="${esc(fila.material)}"

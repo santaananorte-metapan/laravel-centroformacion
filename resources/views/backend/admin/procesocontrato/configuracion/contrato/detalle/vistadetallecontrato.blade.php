@@ -16,33 +16,29 @@
     <link href="{{ asset('css/toastr.min.css') }}" type="text/css" rel="stylesheet" />
     <link href="{{ asset('css/select2.min.css') }}" type="text/css" rel="stylesheet">
     <link href="{{ asset('css/select2-bootstrap-5-theme.min.css') }}" type="text/css" rel="stylesheet">
+
+    @include('backend.nombreusuario')
 @endsection
 
 @section('content')
+    @include('backend.estilosazul')
     <div id="divcontenedor">
-
-        <section class="content-header">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <a href="{{ route('admin.contrato.index') }}" class="btn btn-default btn-sm">
-                        <i class="fas fa-arrow-left"></i>
-                        Volver
-                    </a>
-                    <button type="button" onclick="modalAgregar()" class="btn btn-dark btn-sm">
-                        <i class="fas fa-plus-square"></i>
-                        Nuevo Registro
-                    </button>
-                </div>
-            </div>
-        </section>
 
         <section class="content">
             <div class="container-fluid">
-                <div class="card card-blue">
-                    <div class="card-header">
-                        <h3 class="card-title">
+                <div class="card card-info">
+                    <div class="seccion-header">
+                        <h3>
                             {{ $contrato->codigo ?? 'S/C' }} - {{ $contrato->nombre_proceso }}
                         </h3>
+                        <div>
+                            <a href="{{ route('admin.contrato.index') }}" class="btn btn-outline-light btn-sm mr-1">
+                                <i class="fas fa-arrow-left mr-1"></i> Volver
+                            </a>
+                            <button type="button" onclick="modalAgregar()" class="btn btn-light btn-sm">
+                                <i class="fas fa-plus mr-1"></i> Nuevo Ítem
+                            </button>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -60,8 +56,8 @@
         <div class="modal fade" id="modalAgregar">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">Nuevo Item</h4>
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title">Nuevo Ítem</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -73,14 +69,14 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Nombre <span style="color: red">*</span></label>
+                                            <label class="field-label">Nombre <span class="text-danger">*</span></label>
                                             <input type="text" maxlength="300" class="form-control" id="nombre-nuevo" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Unidad de Medida <span style="color: red">*</span></label>
+                                            <label class="field-label">Unidad de Medida <span class="text-danger">*</span></label>
                                             <select class="form-control" id="unidadmedida-nuevo">
                                                 <option value="">Seleccione...</option>
                                                 @foreach($arrayUnidadMedida as $um)
@@ -92,7 +88,7 @@
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Unidades Asignadas <span style="color: red">*</span></label>
+                                            <label class="field-label">Unidades Asignadas <span class="text-danger">*</span></label>
                                             <select class="form-control" id="departamento-nuevo" multiple="multiple">
                                                 @foreach($arrayDepartamentos as $dep)
                                                     <option value="{{ $dep->id }}">{{ $dep->nombre }}</option>
@@ -103,14 +99,14 @@
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Cantidad <span style="color: red">*</span></label>
+                                            <label class="field-label">Cantidad <span class="text-danger">*</span></label>
                                             <input type="number" min="1" max="1000000" step="1" class="form-control" id="cantidad-nuevo" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Precio <span style="color: red">*</span></label>
+                                            <label class="field-label">Precio <span class="text-danger">*</span></label>
                                             <input type="number" min="0" max="1000000" step="0.0001" class="form-control" id="precio-nuevo" autocomplete="off">
                                         </div>
                                     </div>
@@ -121,7 +117,7 @@
                     </div>
                     <div class="modal-footer justify-content-between">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary" onclick="nuevo()">Continuar</button>
+                        <button type="button" class="btn btn-success" onclick="nuevo()">Continuar</button>
                     </div>
                 </div>
             </div>
@@ -131,8 +127,8 @@
         <div class="modal fade" id="modalEditar">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">Editar Item</h4>
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title">Editar Ítem</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -149,14 +145,14 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label>Nombre <span style="color: red">*</span></label>
+                                            <label class="field-label">Nombre <span class="text-danger">*</span></label>
                                             <input type="text" maxlength="300" class="form-control" id="nombre-editar" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Unidad de Medida <span style="color: red">*</span></label>
+                                            <label class="field-label">Unidad de Medida <span class="text-danger">*</span></label>
                                             <select class="form-control" id="unidadmedida-editar">
                                                 <option value="">Seleccione...</option>
                                                 @foreach($arrayUnidadMedida as $um)
@@ -168,7 +164,7 @@
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Unidades Asignadas <span style="color: red">*</span></label>
+                                            <label class="field-label">Unidades Asignadas <span class="text-danger">*</span></label>
                                             <select class="form-control" id="departamento-editar" multiple="multiple">
                                                 @foreach($arrayDepartamentos as $dep)
                                                     <option value="{{ $dep->id }}">{{ $dep->nombre }}</option>
@@ -179,20 +175,21 @@
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Cantidad <span style="color: red">*</span></label>
+                                            <label class="field-label">Cantidad <span class="text-danger">*</span></label>
                                             <input type="number" min="1" max="1000000" step="1" class="form-control" id="cantidad-editar" autocomplete="off">
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Precio <span style="color: red">*</span></label>
+                                            <label class="field-label">Precio <span class="text-danger">*</span></label>
                                             <input type="number" min="0" max="1000000" step="0.0001" class="form-control" id="precio-editar" autocomplete="off">
                                         </div>
                                     </div>
 
-                                    <hr>
-                                    <p style="color: red; font-weight: bold">Solo podra Editar o Borrar sino ha retirado</p>
+                                    <div class="col-md-12">
+                                        <p class="text-muted mb-0"><i class="fas fa-info-circle mr-1"></i>Solo se puede editar o borrar si aún no tiene retiros.</p>
+                                    </div>
 
                                 </div>
                             </div>
@@ -200,7 +197,7 @@
                     </div>
                     <div class="modal-footer justify-content-between">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary" onclick="editar()">Continuar</button>
+                        <button type="button" class="btn btn-success" onclick="editar()">Continuar</button>
                     </div>
                 </div>
             </div>
@@ -210,18 +207,18 @@
         <div class="modal fade" id="modalDistribuir" data-backdrop="static" data-keyboard="false">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
-                    <div class="modal-header">
+                    <div class="modal-header modal-azul">
                         <h4 class="modal-title">Distribuir cantidad entre unidades</h4>
                     </div>
                     <div class="modal-body">
-                        <p class="mb-1"><b>Item:</b> <span id="dist-item"></span></p>
+                        <p class="mb-1"><b>Ítem:</b> <span id="dist-item"></span></p>
                         <p class="mb-2">
                             <b>Total:</b> <span id="dist-total"></span> &nbsp;|&nbsp;
                             <b>Asignado:</b> <span id="dist-asignado">0</span> &nbsp;|&nbsp;
                             <b>Restante:</b> <span id="dist-restante" style="font-weight:bold">0</span>
                         </p>
 
-                        <table class="table table-bordered table-sm">
+                        <table class="table table-bordered table-sm tabla-azul">
                             <thead>
                             <tr>
                                 <th>Unidad</th>
@@ -237,7 +234,7 @@
                     </div>
                     <div class="modal-footer justify-content-between">
                         <button type="button" class="btn btn-default" onclick="volverDistribucion()">Volver</button>
-                        <button type="button" class="btn btn-primary" id="dist-guardar" onclick="guardarDistribucion()">Guardar</button>
+                        <button type="button" class="btn btn-success" id="dist-guardar" onclick="guardarDistribucion()">Guardar</button>
                     </div>
                 </div>
             </div>
@@ -247,8 +244,8 @@
         <div class="modal fade" id="modalDetalle">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">Detalle del Item</h4>
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title">Detalle del Ítem</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -266,8 +263,8 @@
         <div class="modal fade" id="modalSalidas">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title">Salidas del Item</h4>
+                    <div class="modal-header modal-azul">
+                        <h4 class="modal-title">Salidas del Ítem</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>

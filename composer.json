@@ -9,7 +9,7 @@
         "php": "^8.3",
         "intervention/image": "^4.1",
         "jeroennoten/laravel-adminlte": "^3.16",
-        "laravel/framework": "^13.7",
+        "laravel/framework": "^13.50",
         "laravel/tinker": "^3.0",
         "mpdf/mpdf": "^8.3",
         "spatie/laravel-permission": "^7.4"
